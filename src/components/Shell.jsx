@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { onHand, stockStatus, useStore } from "../data/store";
+import { initials, useAuth } from "../data/auth";
 import { Icon, cx, money, num } from "./ui";
 const NAV = [
   {
@@ -35,7 +36,7 @@ export function Shell() {
       {navOpen && <div className="fixed inset-0 z-30 bg-slate-900/30 lg:hidden" onClick={() => setNavOpen(false)} />}
       <aside
         className={cx(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-68 flex-col border-r border-slate-200 bg-white transition-transform lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0",
           navOpen ? "translate-x-0" : "-translate-x-full",
           collapsed && "lg:w-[72px]",
         )}
@@ -47,7 +48,7 @@ export function Shell() {
             </span>
             {!collapsed && (
               <div className="leading-tight">
-                <p className="text-headline-sm">HardWire</p>
+                <p className="whitespace-nowrap text-headline-sm">Godwin Hardwire</p>
                 <p className="label-sm uppercase text-slate-500">Core Inventory</p>
               </div>
             )}
@@ -145,6 +146,7 @@ export function Shell() {
 }
 function TopBar({ onMenu }) {
   const { state, dispatch } = useStore();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const searchRef = useRef(null);
   const [query, setQuery] = useState("");
@@ -281,12 +283,40 @@ function TopBar({ onMenu }) {
             </Dropdown>
           )}
         </div>
-        <div className="flex items-center gap-2.5 pl-1">
-          <span className="grid size-9 place-items-center rounded-full bg-slate-800 label-md text-white">ER</span>
-          <div className="hidden leading-tight xl:block">
-            <p className="text-body-md font-medium">Elena Rostova</p>
-            <p className="label-sm text-slate-500">Inventory Lead</p>
-          </div>
+        <div className="relative">
+          <button
+            onClick={() => setMenu(menu === "user" ? null : "user")}
+            className="flex cursor-pointer items-center gap-2.5 rounded py-1 pl-1 pr-2 hover:bg-slate-100"
+            aria-label="Account menu"
+          >
+            <span className="grid size-9 place-items-center rounded-full bg-slate-800 label-md text-white">{initials(user.name)}</span>
+            <span className="hidden text-left leading-tight xl:block">
+              <span className="block text-body-md font-medium">{user.name}</span>
+              <span className="block label-sm text-slate-500">{user.role}</span>
+            </span>
+          </button>
+          {menu === "user" && (
+            <Dropdown onClose={() => setMenu(null)} align="right">
+              <div className="border-b border-slate-200 px-3 py-2">
+                <p className="text-body-md font-medium">{user.name}</p>
+                <p className="truncate label-sm text-slate-500">{user.email}</p>
+              </div>
+              <button
+                onClick={() => navigate("/settings")}
+                className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-body-md hover:bg-slate-100"
+              >
+                <Icon name="settings" className="text-[18px]" />
+                Settings
+              </button>
+              <button
+                onClick={logout}
+                className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-body-md text-red-600 hover:bg-red-50"
+              >
+                <Icon name="logout" className="text-[18px]" />
+                Sign out
+              </button>
+            </Dropdown>
+          )}
         </div>
       </div>
     </header>
