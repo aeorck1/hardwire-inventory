@@ -6,7 +6,6 @@ import { Ledger } from "./pages/Ledger";
 import { Inbound } from "./pages/Inbound";
 import { BinMap } from "./pages/BinMap";
 import { Rma, Settings, Suppliers } from "./pages/Management";
-
 export function App() {
   return (
     <StoreProvider>

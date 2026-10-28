@@ -1,10 +1,11 @@
+This project is plain JavaScript/JSX — do not add TypeScript (.ts/.tsx) files.
+
 
 Default to using Bun instead of Node.js.
 
-- Use `bun <file>` instead of `node <file>` or `ts-node <file>`
+- Use `bun <file>` instead of `node <file>`
 - Use `bun test` instead of `jest` or `vitest`
-- Use `bun check` instead of `tsc --noEmit`
-- Use `bun build <file.html|file.ts|file.css>` instead of `webpack` or `esbuild`
+- Use `bun build <file.html|file.js|file.css>` instead of `webpack` or `esbuild`
 - Use `bun install` instead of `npm install` or `yarn install` or `pnpm install`
 - Use `bun run <script>` instead of `npm run <script>` or `yarn run <script>` or `pnpm run <script>`
 - Use `bunx <package> <command>` instead of `npx <package> <command>`
@@ -24,7 +25,7 @@ Default to using Bun instead of Node.js.
 
 Use `bun test` to run tests.
 
-```ts#index.test.ts
+```js#index.test.js
 import { test, expect } from "bun:test";
 
 test("hello world", () => {
@@ -32,20 +33,13 @@ test("hello world", () => {
 });
 ```
 
-## Type checking
-
-Use `bun check` to type check the project. It reads `tsconfig.json` and reports the same errors as `tsc`.
-
-- `bun check src/index.ts` checks one file and what it imports
-- `bun --check src/index.ts`, `bun test --check` and `bun build --check` type check first, and do nothing else if there is an error
-
 ## Frontend
 
 Use HTML imports with `Bun.serve()`. Don't use `vite`. HTML imports fully support React, CSS, Tailwind.
 
 Server:
 
-```ts#index.ts
+```js#index.js
 import index from "./index.html"
 
 Bun.serve({
@@ -76,20 +70,20 @@ Bun.serve({
 })
 ```
 
-HTML files can import .tsx, .jsx or .js files directly and Bun's bundler will transpile & bundle automatically. `<link>` tags can point to stylesheets and Bun's CSS bundler will bundle.
+HTML files can import .jsx or .js files directly and Bun's bundler will transpile & bundle automatically. `<link>` tags can point to stylesheets and Bun's CSS bundler will bundle.
 
 ```html#index.html
 <html>
   <body>
     <h1>Hello, world!</h1>
-    <script type="module" src="./frontend.tsx"></script>
+    <script type="module" src="./frontend.jsx"></script>
   </body>
 </html>
 ```
 
-With the following `frontend.tsx`:
+With the following `frontend.jsx`:
 
-```tsx#frontend.tsx
+```jsx#frontend.jsx
 import React from "react";
 import { createRoot } from "react-dom/client";
 
@@ -105,10 +99,10 @@ export default function Frontend() {
 root.render(<Frontend />);
 ```
 
-Then, run index.ts
+Then, run index.js
 
 ```sh
-bun --hot ./index.ts
+bun --hot ./index.js
 ```
 
 For more information, read the Bun API docs in `node_modules/bun-types/docs/**.mdx`.

@@ -3,10 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun --hot src/server.ts",
-    "build": "bun build.ts",
-    "start": "NODE_ENV=production bun src/server.ts",
-    "typecheck": "bun check"
+    "dev": "bun --hot src/server.js",
+    "build": "bun build.js",
+    "start": "NODE_ENV=production bun src/server.js",
+    "test": "bun test"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -14,9 +14,6 @@
     "@types/react-dom": "^19.3.0",
     "bun-plugin-tailwind": "^0.1.2",
     "tailwindcss": "4"
-  },
-  "peerDependencies": {
-    "typescript": "^7.0.2"
   },
   "dependencies": {
     "react": "19",
